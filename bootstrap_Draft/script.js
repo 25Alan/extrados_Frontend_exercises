@@ -9,7 +9,6 @@ let pokemonNames = [];
 
 window.onload = async () => {
   await getAllPokemon();
-  console.log(pokemonArray);
   isearch.addEventListener("input", () => {
     const searchString = isearch.value.toLowerCase();
     const filteredNames = filterPokemonNames(searchString);
@@ -21,7 +20,7 @@ window.onload = async () => {
 };
 
 export async function getAllPokemon() {
-  let url = "https://pokeapi.co/api/v2/pokemon";
+  let url = "https://pokeapi.co/api/v2/pokemon?limit=2000";
 
   while (url) {
     const response = await fetch(url);
@@ -43,6 +42,7 @@ const updateAutocompleteList = (filteredNames) => {
 
 function searchPokemon(name) {
   const pokemonSelect = pokemonArray.find((x) => x.name === name);
+  if (!pokemonSelect) return;
   pokemonInfo(pokemonSelect.name, pokemonSelect.url);
 }
 
@@ -50,10 +50,11 @@ export async function pokemonInfo(name, url) {
   try {
     const response = await fetch(`${url}`);
     const data = await response.json();
-    const height = data.height;
-    const weight = data.weight;
+    // La API devuelve decímetros y hectogramos
+    const height = data.height / 10;
+    const weight = data.weight / 10;
     const types = data.types.map((type) => type.type.name);
-    const image = data.sprites.other.dream_world.front_default;
+    const image = data.sprites.other.dream_world.front_default ?? data.sprites.other["official-artwork"].front_default;
     return showPokemon(name, image, height, weight, types);
   } catch (err) {
     console.log(`Failed ${err}`);
@@ -74,8 +75,8 @@ function showPokemon(name, image, height, weight, types) {
   containerShow.setAttribute("class", "container border mt-5");
   tbody.innerHTML = `
   <tr><th scope="row">Type</th><td>${types}</td></tr>
-  <tr><th scope="row">Height</th><td>${height}</td></tr>
-  <tr><th scope="row">Weight</th><td>${weight} k</td></tr>`;
+  <tr><th scope="row">Height</th><td>${height} m</td></tr>
+  <tr><th scope="row">Weight</th><td>${weight} kg</td></tr>`;
   table.appendChild(tbody);
   containerShow.appendChild(table);
 }

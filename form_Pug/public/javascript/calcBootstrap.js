@@ -18,28 +18,28 @@ operandBInput.addEventListener("input", () => {
 
 buttonSum.addEventListener("click", () => {
   result.innerHTML =
-    operandA && operandB
+    Number.isFinite(operandA) && Number.isFinite(operandB)
       ? `Result : ${operandA + operandB}`
       : "<span class='text-danger'>Please enter values for both operands.</span>";
 });
 
 buttonDif.addEventListener("click", () => {
   result.innerHTML =
-    operandA && operandB
+    Number.isFinite(operandA) && Number.isFinite(operandB)
       ? `Result : ${operandA - operandB}`
       : "<span class='text-danger'>Please enter values for both operands.</span>";
 });
 
 buttonMult.addEventListener("click", () => {
   result.innerHTML =
-    operandA && operandB
+    Number.isFinite(operandA) && Number.isFinite(operandB)
       ? `Result : ${operandA * operandB}`
       : "<span class='text-danger'>Please enter values for both operands.</span>";
 });
 
 buttonDiv.addEventListener("click", () => {
   result.innerHTML =
-    operandA && operandB
+    Number.isFinite(operandA) && Number.isFinite(operandB)
       ? `Result : ${operandA / operandB}`
       : "<span class='text-danger'>Please enter values for both operands.</span>";
 });

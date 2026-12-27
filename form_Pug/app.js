@@ -15,6 +15,16 @@ const app = express();
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
+// Valores por defecto del layout; cada ruta puede reemplazarlos
+Object.assign(app.locals, {
+  titlePage: 'Error',
+  urlHome: '/',
+  urlInquiries: '/query_log',
+  urlContact: '/contact',
+  urlCalc: '/calc',
+  urlPockemon: '/apiPockemon'
+});
+
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(express.urlencoded({extended : false}));

@@ -12,14 +12,15 @@ window.onload = () => {
     createXtimes(inputNumberPlayers.value);
   });
   buttonNumberRandom.addEventListener("click", () => {
+    if (numbersGenerated.length === 90) return;
     containerInfo.innerHTML = ``;
-    buttonNumberRandom.textContent = numberRandom();
-    if (!checkRepeated(buttonNumberRandom.textContent))
-      numbersGenerated.push(buttonNumberRandom.textContent);
+    do {
+      buttonNumberRandom.textContent = numberRandom();
+    } while (checkRepeated(buttonNumberRandom.textContent));
+    numbersGenerated.push(buttonNumberRandom.textContent);
     checkCardboard(buttonNumberRandom.textContent);
     createCardboard("Check", -1, "Check");
     for (let i = 0; i < inputNumberPlayers.value; i++) {
-      console.log(checkWinner(i + 1));
       if (checkWinner(i) === 15) winner(`Ganador: tabla ${i + 1}`);
     }
   });

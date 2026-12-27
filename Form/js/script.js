@@ -9,10 +9,6 @@ const labelName = document.querySelector("#labelName");
 const labelSurname = document.querySelector("#labelSurname");
 
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-});
-
 buttonSun.addEventListener("click", (event) => {
   if (event.target.checked) {
     document.querySelector("body").classList.add("bodyW");
@@ -26,18 +22,19 @@ buttonSun.addEventListener("click", (event) => {
 inputName.addEventListener("change", () => {
   const checkName = inputName.value.length > 0;
 
-  if (checkName) labelName.classList.add("validInput");
-  else labelName.classList.add("invalidInput");  
+  labelName.classList.toggle("validInput", checkName);
+  labelName.classList.toggle("invalidInput", !checkName);
 });
 
 inputSurname.addEventListener("change", () => {
   const checkSurname = inputSurname.value.length > 0;
 
-  if (checkSurname) labelSurname.classList.add("validInput");
-  else labelSurname.classList.add("invalidInput");
+  labelSurname.classList.toggle("validInput", checkSurname);
+  labelSurname.classList.toggle("invalidInput", !checkSurname);
 });
 
-button.addEventListener('click', () => { 
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
   button.style.backgroundColor = '#000000'; 
   button.textContent = 'Enviado';
 

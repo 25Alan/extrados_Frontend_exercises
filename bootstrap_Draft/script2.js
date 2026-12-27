@@ -61,9 +61,7 @@ function showList(namePokemon, urlPokemon) {
   ul.appendChild(li);
   sectionContainerList.appendChild(ul);
 
-  ul.addEventListener("click", (event) => {
-    console.log(event.target.textContent);
-    console.log(event.target.dataset.url);
+  ul.addEventListener("click", () => {
     textSearchFavorite.classList.add("d-none");
     pokemonInfo(namePokemon, urlPokemon);
   });
